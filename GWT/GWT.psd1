@@ -6,7 +6,7 @@
     CompanyName       = 'Aasim Sani'
     Copyright         = '(c) 2026 Aasim Sani. All rights reserved.'
     Description       = 'Stupidly simple git worktree management. Simplifies git worktree add into a single command with stacking, navigation, and cleanup.'
-    PowerShellVersion = '7.0'
+    PowerShellVersion = '5.1'
     FunctionsToExport = @(
         'gwt'
         'New-GwtWorktree'

@@ -9,7 +9,7 @@ function Invoke-GwtPostCreate {
     $scriptPath = Join-Path $RepoRoot '.gwt/post-create.sh'
     if (Test-Path $scriptPath) {
         # Check if executable (Unix only)
-        if (-not $IsWindows) {
+        if (-not $script:IsWindows) {
             $isExecutable = & test -x $scriptPath 2>$null
             if ($LASTEXITCODE -ne 0) {
                 Write-GwtMessage -Message "post-create hook found but not executable: .gwt/post-create.sh" -Color 'Yellow' -Symbol '!'
@@ -32,7 +32,8 @@ function Invoke-GwtPostCreate {
     }
 
     Write-GwtMessage -Message "Running post-create hook: $postCreateCmd" -Color 'Cyan' -Symbol '>'
-    $output = & pwsh -NoProfile -Command $postCreateCmd 2>&1
+    $psExe = (Get-Process -Id $PID).Path
+    $output = & $psExe -NoProfile -Command $postCreateCmd 2>&1
     $output | ForEach-Object { Write-Host $_ }
     if ($LASTEXITCODE -ne 0) {
         Write-GwtMessage -Message "post-create hook exited with code $LASTEXITCODE" -Color 'Yellow' -Symbol '!'

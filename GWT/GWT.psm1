@@ -1,5 +1,12 @@
 $script:GWT_VERSION = '0.1.0'
 
+# PS 5.1 compatibility: $IsWindows does not exist in PS 5.1 (always Windows)
+if ($null -eq (Get-Variable -Name IsWindows -ValueOnly -ErrorAction SilentlyContinue)) {
+    $script:IsWindows = $true
+} else {
+    $script:IsWindows = $IsWindows
+}
+
 # Dot-source all private functions
 $privatePath = Join-Path $PSScriptRoot 'Private'
 if (Test-Path $privatePath) {

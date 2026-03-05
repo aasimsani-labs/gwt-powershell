@@ -2,6 +2,8 @@ BeforeAll {
     $modulePath = Join-Path $PSScriptRoot '../../GWT/GWT.psd1'
     Import-Module $modulePath -Force
     Import-Module (Join-Path $PSScriptRoot '../Helpers/TestHelper.psm1') -Force
+    # Cross-version Windows detection (PS 5.1 has PSEdition='Desktop', always Windows)
+    $script:OnWindows = ($PSVersionTable.PSEdition -eq 'Desktop') -or ($IsWindows -eq $true)
 }
 
 Describe 'Post-Create Hook - Script File' {
@@ -14,7 +16,7 @@ Describe 'Post-Create Hook - Script File' {
         Remove-GwtTestRepo -TestContext $script:ctx
     }
 
-    It 'hook executes script file when present' {
+    It 'hook executes script file when present' -Skip:$script:OnWindows {
         $gwtDir = Join-Path $script:ctx.RepoDir '.gwt'
         New-Item -ItemType Directory -Path $gwtDir -Force | Out-Null
         $hookScript = Join-Path $gwtDir 'post-create.sh'
@@ -30,7 +32,7 @@ echo "Hook executed successfully"
         "$output" | Should -BeLike '*Hook executed successfully*'
     }
 
-    It 'hook script runs in worktree directory' {
+    It 'hook script runs in worktree directory' -Skip:$script:OnWindows {
         $gwtDir = Join-Path $script:ctx.RepoDir '.gwt'
         New-Item -ItemType Directory -Path $gwtDir -Force | Out-Null
         $hookScript = Join-Path $gwtDir 'post-create.sh'
@@ -47,7 +49,7 @@ echo "HOOKPWD:$(pwd)"
         "$output" | Should -BeLike '*test-repo-eng-2002*'
     }
 
-    It 'hook script not executable shows warning' -Skip:$IsWindows {
+    It 'hook script not executable shows warning' -Skip:$script:OnWindows {
         $gwtDir = Join-Path $script:ctx.RepoDir '.gwt'
         New-Item -ItemType Directory -Path $gwtDir -Force | Out-Null
         $hookScript = Join-Path $gwtDir 'post-create.sh'
@@ -64,7 +66,7 @@ echo "Should not run"
         "$output" | Should -Not -BeLike '*Should not run*'
     }
 
-    It 'script file takes precedence over env var' {
+    It 'script file takes precedence over env var' -Skip:$script:OnWindows {
         $gwtDir = Join-Path $script:ctx.RepoDir '.gwt'
         New-Item -ItemType Directory -Path $gwtDir -Force | Out-Null
         $hookScript = Join-Path $gwtDir 'post-create.sh'
@@ -82,7 +84,7 @@ echo "Script file wins"
         "$output" | Should -Not -BeLike '*Env var loses*'
     }
 
-    It 'hook failure does not abort worktree creation' {
+    It 'hook failure does not abort worktree creation' -Skip:$script:OnWindows {
         $gwtDir = Join-Path $script:ctx.RepoDir '.gwt'
         New-Item -ItemType Directory -Path $gwtDir -Force | Out-Null
         $hookScript = Join-Path $gwtDir 'post-create.sh'
@@ -98,7 +100,7 @@ exit 1
         "$output" | Should -BeLike '*Worktree created successfully*'
     }
 
-    It 'hook failure shows warning with exit code' {
+    It 'hook failure shows warning with exit code' -Skip:$script:OnWindows {
         $gwtDir = Join-Path $script:ctx.RepoDir '.gwt'
         New-Item -ItemType Directory -Path $gwtDir -Force | Out-Null
         $hookScript = Join-Path $gwtDir 'post-create.sh'

@@ -25,7 +25,7 @@ function Get-GwtConfig {
     }
 
     # Layer 3: Global config (~/.config/gwt/config)
-    $globalConfig = Join-Path $env:HOME '.config/gwt/config'
+    $globalConfig = Join-Path (Get-GwtHomePath) '.config/gwt/config'
     $globalValue = Read-GwtConfigFile -Key $Key -Path $globalConfig
     if (-not [string]::IsNullOrEmpty($globalValue)) {
         return $globalValue

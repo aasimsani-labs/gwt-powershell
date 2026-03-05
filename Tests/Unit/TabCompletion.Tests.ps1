@@ -54,14 +54,14 @@ Describe 'Tab Completion - Get-GwtBranchCompletions' {
 
         # Simulate remote by adding a remote ref
         $gitDir = Join-Path $script:ctx.RepoDir '.git'
-        $remoteRefDir = Join-Path $gitDir 'refs' 'remotes' 'origin'
+        $remoteRefDir = Join-Path (Join-Path (Join-Path $gitDir 'refs') 'remotes') 'origin'
         New-Item -ItemType Directory -Path $remoteRefDir -Force | Out-Null
         $mainRef = git rev-parse main
-        $mainRef | Set-Content -Path (Join-Path $remoteRefDir 'feature' 'remote-test') -Force
+        $mainRef | Set-Content -Path (Join-Path (Join-Path $remoteRefDir 'feature') 'remote-test') -Force
 
         # Create the refs/remotes/origin/feature directory
         New-Item -ItemType Directory -Path (Join-Path $remoteRefDir 'feature') -Force | Out-Null
-        $mainRef | Set-Content -Path (Join-Path $remoteRefDir 'feature' 'remote-test') -Force
+        $mainRef | Set-Content -Path (Join-Path (Join-Path $remoteRefDir 'feature') 'remote-test') -Force
 
         git pack-refs --all 2>$null
 
@@ -75,7 +75,7 @@ Describe 'Tab Completion - Get-GwtBranchCompletions' {
     It 'excludes HEAD from remote branches' {
         # Set up a remote HEAD ref
         $gitDir = Join-Path $script:ctx.RepoDir '.git'
-        $remoteRefDir = Join-Path $gitDir 'refs' 'remotes' 'origin'
+        $remoteRefDir = Join-Path (Join-Path (Join-Path $gitDir 'refs') 'remotes') 'origin'
         New-Item -ItemType Directory -Path $remoteRefDir -Force | Out-Null
         $mainRef = git rev-parse main
         $mainRef | Set-Content -Path (Join-Path $remoteRefDir 'HEAD') -Force

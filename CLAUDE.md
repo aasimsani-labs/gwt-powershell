@@ -83,7 +83,8 @@ build/
 - **Registry**: `git config gwt.registry.<name>.baseBranch` / `.basePath` (shared, in main .git/config)
 - **Worktree suffix**: Extracts `eng-XXXX` from Linear branches, or first 3 hyphen-separated words
 - **Security**: All config writes sanitize backticks, `$`, `\`, and quotes. Directory validation rejects `..`, absolute paths, semicolons, pipes, and other shell metacharacters
-- **Target**: PowerShell 7.x (pwsh). The module manifest requires `PowerShellVersion = '7.0'`
+- **Target**: PowerShell 5.1+ (Windows PowerShell) and 7.x+ (pwsh). The module manifest requires `PowerShellVersion = '5.1'`
+- **PS 5.1 compat**: `$script:IsWindows` shim in GWT.psm1, `Get-GwtHomePath` for cross-version home dir, `(Get-Process -Id $PID).Path` for PS executable, nested `Join-Path` calls (PS 5.1 only takes 2 args)
 
 ## Testing Conventions
 

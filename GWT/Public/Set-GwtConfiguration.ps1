@@ -4,10 +4,10 @@ function Set-GwtConfiguration {
 
     # Determine config path based on scope
     $scope = 'global'
-    $globalConfigPath = Join-Path $env:HOME '.config' 'gwt' 'config'
+    $globalConfigPath = Join-Path (Join-Path (Join-Path (Get-GwtHomePath) '.config') 'gwt') 'config'
 
     $repoRoot = git rev-parse --show-toplevel 2>$null
-    $localConfigPath = if ($repoRoot) { Join-Path $repoRoot '.gwt' 'config' } else { '' }
+    $localConfigPath = if ($repoRoot) { Join-Path (Join-Path $repoRoot '.gwt') 'config' } else { '' }
 
     $configPath = $globalConfigPath
 
