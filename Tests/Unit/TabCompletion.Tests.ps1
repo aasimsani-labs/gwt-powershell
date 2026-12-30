@@ -57,7 +57,6 @@ Describe 'Tab Completion - Get-GwtBranchCompletions' {
         $remoteRefDir = Join-Path (Join-Path (Join-Path $gitDir 'refs') 'remotes') 'origin'
         New-Item -ItemType Directory -Path $remoteRefDir -Force | Out-Null
         $mainRef = git rev-parse main
-        $mainRef | Set-Content -Path (Join-Path (Join-Path $remoteRefDir 'feature') 'remote-test') -Force
 
         # Create the refs/remotes/origin/feature directory
         New-Item -ItemType Directory -Path (Join-Path $remoteRefDir 'feature') -Force | Out-Null
