@@ -302,7 +302,7 @@ Set-Content .gwt/post-create.sh '#!/bin/sh
 npm install'
 ```
 
-The `.gwt/post-create.sh` script takes precedence over `GWT_POST_CREATE_CMD`. If the hook fails, worktree creation still succeeds (a warning is printed).
+The `.gwt/post-create.sh` script takes precedence over `GWT_POST_CREATE_CMD`. On Windows, the bash that ships with Git for Windows runs the script. If the hook fails, worktree creation still succeeds (a warning is printed).
 
 ### Tab Completion
 

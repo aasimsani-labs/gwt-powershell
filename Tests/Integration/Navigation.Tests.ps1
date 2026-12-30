@@ -5,6 +5,8 @@ BeforeAll {
 
     function Resolve-RealPath {
         param([string]$Path)
+        # Windows has no readlink. PS 5.1 runs only on Windows and leaves $IsWindows unset.
+        if ($IsWindows -ne $false) { return (Get-Item $Path).FullName }
         # Resolve symlinks (macOS /var -> /private/var)
         $resolved = & /usr/bin/readlink -f $Path 2>$null
         if (-not $resolved) { $resolved = $Path }
